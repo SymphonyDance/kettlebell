@@ -1,7 +1,7 @@
 {
-  "name": "Kettlebell — Weekly Session",
+  "name": "Kettlebell — Séance de la semaine",
   "short_name": "Kettlebell",
-  "description": "Weekly 45-minute kettlebell session tracker.",
+  "description": "Séance de kettlebell : poids, répétitions et série de jours.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
