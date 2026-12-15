@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr-CA">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kettlebell">
 <meta name="theme-color" content="#f3f2f2">
-<title>Kettlebell — Weekly Session</title>
+<title>Kettlebell — Séance de la semaine</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -39,7 +39,7 @@ a{color:var(--accent-700);} a:hover{color:var(--accent);}
 header{display:flex; justify-content:space-between; align-items:baseline; padding:26px 0 12px; border-bottom:2px solid var(--divider);}
 .eyebrow{margin:0 0 6px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent-700); font-weight:600;}
 h1{margin:0; font-size:34px; line-height:1; letter-spacing:-.01em; text-transform:uppercase; font-weight:800;}
-.datestamp{margin:0; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--n600); font-weight:600;}
+.datestamp{margin:0; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--n600); font-weight:600; white-space:nowrap;}
 
 /* PROGRAM PICKER */
 .prog-pick{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-bottom:2px solid var(--divider);}
@@ -56,6 +56,7 @@ h1{margin:0; font-size:34px; line-height:1; letter-spacing:-.01em; text-transfor
 .prog-opt.on .prog-opt-sub{color:var(--accent-700);}
 
 .stat-row{display:grid; grid-template-columns:repeat(3,1fr); border-bottom:2px solid var(--divider);}
+.stat-row.quad{grid-template-columns:repeat(4,minmax(0,1fr));}
 .stat{padding:20px 0;}
 .stat + .stat{padding-left:20px; border-left:2px solid var(--divider);}
 .stat-label{margin:0 0 4px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--n600); font-weight:600;}
@@ -372,6 +373,34 @@ h1{margin:0; font-size:34px; line-height:1; letter-spacing:-.01em; text-transfor
 @keyframes flow{to{stroke-dashoffset:-32;}}
 @keyframes fr{0%,8.1%{opacity:1} 8.4%,100%{opacity:0}}
 .ill .fr{opacity:0; animation:fr 1.7s linear infinite;}
+@media (max-width: 640px){
+  .wrap{padding:0 16px 156px;}
+  header{flex-direction:column; align-items:flex-start; gap:6px; padding:18px 0 10px;}
+  h1{font-size:28px;}
+  .datestamp{font-size:10px; letter-spacing:.06em;}
+  .prog-opt{padding:14px 0;}
+  .prog-opt + .prog-opt{padding-left:14px;}
+  .prog-opt-name{font-size:16px;}
+  .stat{padding:16px 0;}
+  .stat + .stat{padding-left:14px;}
+  .stat-val{font-size:24px;}
+  .stat-row.quad{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .stat-row.quad .stat:nth-child(odd){padding-left:0; border-left:none;}
+  .stat-row.quad .stat:nth-child(3),
+  .stat-row.quad .stat:nth-child(4){border-top:2px solid var(--divider);}
+  .row, .video-row{grid-template-columns:26px 52px minmax(0,1fr) auto; gap:8px; padding:14px 0;}
+  .row-state{font-size:10px; letter-spacing:.06em;}
+  .row-name, .video-row-name{font-size:16px;}
+  .stage-visual{grid-template-columns:minmax(0,1fr);}
+  .stage-side{border-left:none; border-top:2px solid var(--divider); padding:14px 0;}
+  .stage-name{font-size:32px;}
+  .stage-scheme{font-size:18px;}
+  .load-row, .fin-stats{grid-template-columns:minmax(0,1fr);}
+  .fin-stat + .fin-stat{padding-left:0; border-left:none; border-top:2px solid var(--divider);}
+  .sticky-cta{padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
+  .spark{height:96px;}
+  .code-form, .fin-log td:last-child{white-space:normal;}
+}
 @media (prefers-reduced-motion: reduce){
   .ill .fr:not(:last-of-type){display:none;}
   .ill .fr:last-of-type{opacity:1; animation:none;}
@@ -399,29 +428,29 @@ h1{margin:0; font-size:34px; line-height:1; letter-spacing:-.01em; text-transfor
 const YT = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
 
 const KETTLEBELL = [
-  {name:"Kettlebell Swing",sets:4,reps:"15 reps",muscle:"Glutes / Hamstrings",perSide:false,kg:16,
+  {name:"Swing kettlebell",sets:4,reps:"15 rép.",muscle:"Fessiers / ischio-jambiers",perSide:false,kg:16,
    video:"https://www.youtube.com/watch?v=1Qi0NQW89Oc",
-   cues:["Hinge at the hips — this is not a squat.","Snap the hips hard; the arms only steer.","Bell floats to chest height, no higher."],
+   cues:["Penche aux hanches — c’est pas un squat.","Pousse les hanches fort; les bras guident seulement.","Le kettlebell monte à la poitrine, pas plus haut."],
    pose:{dur:1.5,ghost:{neck:[52,62],hip:[72,86],sh:[54,64],head:[44,52],legs:[[[66,110],[62,131]],[[84,108],[88,131]]],arms:[[[62,82],[66,98]]],bell:[66,104]},solid:{neck:[64,44],hip:[66,86],sh:[66,48],head:[62,30],legs:[[[58,108],[56,131]],[[74,108],[78,131]]],arms:[[[80,52],[96,56]]],bell:[102,58]},arc:"M74 104 A 48 48 0 0 1 106 62",arrow:"M100 67 L108 61 L103 53"}},
-  {name:"Goblet Squat",sets:3,reps:"12 reps",muscle:"Quads",perSide:false,kg:16,
+  {name:"Squat gobelet",sets:3,reps:"12 rép.",muscle:"Quadriceps",perSide:false,kg:16,
    video:"https://www.youtube.com/watch?v=sIX71MwChNg",
-   cues:["Hold the bell at the chest by the horns.","Elbows slide inside the knees at the bottom.","Drive through the whole foot, chest tall."],
+   cues:["Tiens le kettlebell à la poitrine, par les cornes.","Les coudes glissent à l’intérieur des genoux en bas.","Pousse dans tout le pied, poitrine haute."],
    pose:{dur:2.2,ghost:{neck:[64,44],hip:[66,82],sh:[64,48],head:[62,30],legs:[[[62,106],[58,131]],[[76,106],[80,131]]],arms:[[[54,60],[64,56]],[[76,60],[68,56]]],bell:[66,58]},solid:{neck:[62,66],hip:[66,98],sh:[62,70],head:[58,52],legs:[[[46,104],[54,131]],[[86,104],[80,131]]],arms:[[[52,82],[62,78]],[[76,82],[68,78]]],bell:[65,80]},arc:"M110 54 L110 90",arrow:"M104 84 L110 93 L116 84"}},
-  {name:"Single-Arm Row",sets:3,reps:"10 / side",muscle:"Back / Lats",perSide:true,kg:16,
+  {name:"Rowing à un bras",sets:3,reps:"10 / côté",muscle:"Dos / grands dorsaux",perSide:true,kg:16,
    video:"https://www.youtube.com/watch?v=uQZZdGF16KQ",
-   cues:["Flat back, hinged forward, free hand braced.","Pull the elbow straight back, squeeze the blade.","Control the lowering — don't drop it."],
+   cues:["Dos plat, penché vers l’avant, l’autre main en appui.","Tire le coude droit vers l’arrière, serre l’omoplate.","Contrôle la descente — laisse pas tomber."],
    pose:{dur:1.5,extra:'<rect x="14" y="88" width="28" height="6" fill="var(--n300)"/>',ghost:{neck:[48,60],hip:[80,84],sh:[50,62],head:[38,48],legs:[[[78,106],[74,131]],[[90,104],[94,131]]],arms:[[[36,74],[26,86]],[[52,80],[52,98]]],bell:[52,104]},solid:{neck:[48,60],hip:[80,84],sh:[50,62],head:[38,48],legs:[[[78,106],[74,131]],[[90,104],[94,131]]],arms:[[[36,74],[26,86]],[[68,72],[58,74]]],bell:[58,82]},arc:"M66 102 L66 80",arrow:"M60 86 L66 77 L72 86"}},
-  {name:"Overhead Press",sets:3,reps:"8 / side",muscle:"Shoulders",perSide:true,kg:12,
+  {name:"Développé épaulé",sets:3,reps:"8 / côté",muscle:"Épaules",perSide:true,kg:12,
    video:"https://www.youtube.com/watch?v=gjr-QAdsq4o",
-   cues:["Start racked at the shoulder, elbow in front.","Press straight up, ribs down, no lean back.","Lock out with the bicep near the ear."],
+   cues:["Départ à l’épaule, coude devant.","Pousse droit vers le haut, côtes basses, sans te pencher.","Verrouille avec le biceps près de l’oreille."],
    pose:{dur:2,ghost:{neck:[64,44],hip:[64,84],sh:[66,48],head:[62,30],legs:[[[58,106],[56,131]],[[72,106],[76,131]]],arms:[[[78,60],[64,50]],[[52,60],[50,76]]],bell:[64,42]},solid:{neck:[64,44],hip:[64,84],sh:[66,48],head:[62,30],legs:[[[58,106],[56,131]],[[72,106],[76,131]]],arms:[[[74,34],[74,20]],[[52,60],[50,76]]],bell:[74,12]},arc:"M98 52 L98 20",arrow:"M92 26 L98 17 L104 26"}},
-  {name:"Turkish Get-Up",sets:3,reps:"2–3 / side",muscle:"Full-body core",perSide:true,kg:12,
+  {name:"Levé turc",sets:3,reps:"2–3 / côté",muscle:"Gainage complet",perSide:true,kg:12,
    video:"https://www.youtube.com/watch?v=lpltjWHd0ek",
-   cues:["Slow and technical — this is the point, not a race.","Eyes on the bell for the entire rep.","Stand tall, then reverse it just as carefully."],
+   cues:["Lent et technique — c’est le but, pas une course.","Les yeux sur le kettlebell pendant toute la répétition.","Debout bien grand, puis redescends avec le même soin."],
    pose:{dur:3.2,ghost:{neck:[50,118],hip:[86,120],sh:[52,116],head:[38,116],legs:[[[100,112],[112,126]],[[98,124],[112,130]]],arms:[[[54,96],[54,76]],[[46,126],[36,128]]],bell:[54,68]},solid:{neck:[62,66],hip:[64,100],sh:[62,70],head:[58,52],legs:[[[44,100],[40,130]],[[86,116],[104,126]]],arms:[[[70,52],[72,34]],[[50,86],[36,120]]],bell:[72,26]},arc:"M42 124 A 46 46 0 0 1 76 98",arrow:"M69 94 L78 98 L71 105"}},
-  {name:"Windmill Finisher",sets:2,reps:"10 / side",muscle:"Obliques",perSide:true,kg:8,
+  {name:"Moulin à vent",sets:2,reps:"10 / côté",muscle:"Obliques",perSide:true,kg:8,
    video:"https://www.youtube.com/watch?v=1N1Qs9FO4GU",
-   cues:["Bell locked overhead, hinge toward the opposite foot.","Keep the loaded arm vertical the whole way down.","Optional — the first five lifts matter more."],
+   cues:["Kettlebell verrouillé au-dessus, penche vers le pied opposé.","Le bras chargé reste vertical jusqu’en bas.","Facultatif — les cinq premiers mouvements comptent plus."],
    pose:{dur:1.9,ghost:{neck:[70,46],hip:[70,86],sh:[70,50],head:[68,32],legs:[[[60,108],[56,131]],[[82,108],[86,131]]],arms:[[[84,36],[94,22]],[[58,66],[56,84]]],bell:[96,14]},solid:{neck:[56,64],hip:[72,84],sh:[58,66],head:[46,52],legs:[[[58,108],[52,131]],[[92,106],[98,131]]],arms:[[[76,48],[92,32]],[[46,86],[44,110]]],bell:[96,24]},arc:"M86 44 A 46 46 0 0 0 54 84",arrow:"M47 77 L52 86 L61 82"}}
 ];
 
@@ -431,44 +460,44 @@ const RIG_PULLDOWN = '<rect x="108" y="6" width="8" height="122" fill="var(--n20
 const RIG_ROW = '<rect x="8" y="92" width="12" height="30" fill="var(--n200)"/><rect x="8" y="92" width="12" height="6" fill="var(--n300)"/><rect x="56" y="106" width="40" height="6" fill="var(--n300)"/>';
 
 const GYM = [
-  {name:"Romanian Deadlift",sets:3,reps:"8–10 reps",muscle:"Hamstrings / Glutes",perSide:false,kg:40,
+  {name:"Soulevé roumain",sets:3,reps:"8–10 rép.",muscle:"Ischio-jambiers / fessiers",perSide:false,kg:40,
    video:YT("romanian deadlift proper form tutorial"),
-   cues:["Push the hips back — the bar slides down the thighs.","Stop when the hamstrings run out, not when the back rounds.","Squeeze the glutes to stand; don't yank with the arms."],
+   cues:["Pousse les hanches vers l’arrière — la barre glisse le long des cuisses.","Arrête quand les ischio-jambiers sont à bout, pas quand le dos s’arrondit.","Serre les fessiers pour te relever; tire pas avec les bras."],
    pose:{dur:2.4,
      ghost:{neck:[66,44],hip:[66,86],sh:[66,48],head:[62,30],legs:[[[60,108],[58,131]],[[74,108],[78,131]]],arms:[[[72,66],[74,84]]],bar:[74,88]},
      solid:{neck:[46,62],hip:[68,86],sh:[46,64],head:[36,52],legs:[[[62,108],[58,131]],[[78,108],[82,131]]],arms:[[[50,84],[52,102]]],bar:[52,106]},
      arc:"M104 86 L104 110",arrow:"M98 104 L104 113 L110 104"}},
-  {name:"DB Bench Press",sets:3,reps:"8–10 reps",muscle:"Chest / Triceps",perSide:false,kg:20,
+  {name:"Développé haltères",sets:3,reps:"8–10 rép.",muscle:"Pectoraux / triceps",perSide:false,kg:20,
    video:YT("dumbbell bench press proper form tutorial"),
-   cues:["Shoulder blades pinned down and back into the bench.","Elbows around 45°, not flared straight out.","Lower to chest level, press until the arms are long."],
+   cues:["Omoplates collées vers le bas et l’arrière sur le banc.","Coudes autour de 45°, pas ouverts tout droit.","Descends au niveau de la poitrine, pousse jusqu’aux bras longs."],
    pose:{dur:2,extra:RIG_BENCH_FLAT,
      ghost:{neck:[42,90],hip:[76,90],sh:[44,90],head:[28,88],legs:[[[92,98],[98,126]],[[96,102],[106,126]]],arms:[[[32,78],[44,76]]],dbs:[[44,72]]},
      solid:{neck:[42,90],hip:[76,90],sh:[44,90],head:[28,88],legs:[[[92,98],[98,126]],[[96,102],[106,126]]],arms:[[[44,72],[46,56]]],dbs:[[46,52]]},
      arc:"M16 76 L16 54",arrow:"M10 60 L16 51 L22 60"}},
-  {name:"Bulgarian Split Squat",sets:3,reps:"8–10 / side",muscle:"Glutes / Quads",perSide:true,kg:12,
+  {name:"Fente bulgare",sets:3,reps:"8–10 / côté",muscle:"Fessiers / quadriceps",perSide:true,kg:12,
    video:YT("bulgarian split squat proper form tutorial"),
-   cues:["Front foot far enough forward that the shin stays near vertical.","Drop straight down — think elevator, not lunge forward.","Rear leg only balances; the front leg does the work."],
+   cues:["Le pied avant assez loin pour que le tibia reste presque vertical.","Descends droit — un ascenseur, pas une fente vers l’avant.","La jambe arrière équilibre seulement; l’avant fait le travail."],
    pose:{dur:2.4,extra:RIG_BENCH_STEP,
      ghost:{neck:[54,40],hip:[54,80],sh:[54,44],head:[52,26],legs:[[[50,104],[48,131]],[[76,94],[96,100]]],arms:[[[60,60],[60,78]]],dbs:[[60,82]]},
      solid:{neck:[54,58],hip:[54,98],sh:[54,62],head:[52,44],legs:[[[46,112],[48,131]],[[72,116],[96,100]]],arms:[[[60,78],[60,96]]],dbs:[[60,100]]},
      arc:"M26 76 L26 100",arrow:"M20 94 L26 103 L32 94"}},
-  {name:"Lat Pulldown",sets:3,reps:"8–10 reps",muscle:"Lats / Upper back",perSide:false,kg:40,
+  {name:"Tirage vertical",sets:3,reps:"8–10 rép.",muscle:"Dorsaux / haut du dos",perSide:false,kg:40,
    video:YT("lat pulldown proper form tutorial"),
-   cues:["Chest up, slight lean back — then hold that angle.","Drive the elbows down to the ribs, not the hands.","Let the bar rise all the way to a full stretch."],
+   cues:["Poitrine haute, léger penché arrière — puis garde l’angle.","Amène les coudes vers les côtes, pas les mains.","Laisse la barre remonter jusqu’à l’étirement complet."],
    pose:{dur:2.2,extra:RIG_PULLDOWN,
      ghost:{neck:[70,58],hip:[70,96],sh:[70,62],head:[68,44],legs:[[[48,100],[44,124]],[[52,104],[40,128]]],arms:[[[62,42],[60,26]]],grip:[60,22],cable:[[60,22],[60,13]]},
      solid:{neck:[70,58],hip:[70,96],sh:[70,62],head:[68,44],legs:[[[48,100],[44,124]],[[52,104],[40,128]]],arms:[[[56,64],[60,50]]],grip:[60,46],cable:[[60,46],[60,13]]},
      arc:"M28 26 L28 48",arrow:"M22 42 L28 51 L34 42"}},
-  {name:"Seated Cable Row",sets:3,reps:"8–10 reps",muscle:"Mid-back / Rear delts",perSide:false,kg:40,
+  {name:"Rowing assis",sets:3,reps:"8–10 rép.",muscle:"Milieu du dos / deltoïdes postérieurs",perSide:false,kg:40,
    video:YT("seated cable row proper form tutorial"),
-   cues:["Sit tall — the torso rocks a few degrees, not a rowing motion.","Pull to the belly, elbows brushing the ribs.","Hold the squeeze for a beat before letting it back out."],
+   cues:["Assis grand — le torse bouge de quelques degrés, pas un mouvement d’aviron.","Tire vers le ventre, coudes qui frôlent les côtes.","Tiens la contraction un instant avant de laisser repartir."],
    pose:{dur:2,extra:RIG_ROW,
      ghost:{neck:[68,64],hip:[76,100],sh:[68,68],head:[64,50],legs:[[[46,98],[24,102]],[[50,104],[26,110]]],arms:[[[54,80],[38,90]]],grip:[36,90],cable:[[36,90],[18,96]]},
      solid:{neck:[76,60],hip:[76,100],sh:[76,64],head:[74,46],legs:[[[46,98],[24,102]],[[50,104],[26,110]]],arms:[[[84,74],[66,84]]],grip:[64,84],cable:[[64,84],[18,96]]},
      arc:"M38 124 L76 124",arrow:"M70 118 L79 124 L70 130"}},
-  {name:"DB Overhead Press",sets:3,reps:"8–10 reps",muscle:"Shoulders",perSide:false,kg:12,
+  {name:"Développé épaules",sets:3,reps:"8–10 rép.",muscle:"Épaules",perSide:false,kg:12,
    video:YT("standing dumbbell overhead press proper form"),
-   cues:["Ribs down, glutes tight — no leaning back to cheat it.","Press slightly back so the bells finish over the ears.","Lower under control to shoulder height, then go again."],
+   cues:["Côtes basses, fessiers serrés — penche pas vers l’arrière pour tricher.","Pousse un peu vers l’arrière pour finir au-dessus des oreilles.","Redescends sous contrôle jusqu’aux épaules, puis recommence."],
    pose:{dur:2,
      ghost:{neck:[64,44],hip:[64,86],sh:[66,48],head:[62,30],legs:[[[58,108],[56,131]],[[72,108],[76,131]]],arms:[[[80,58],[78,44]]],dbs:[[78,40]]},
      solid:{neck:[64,44],hip:[64,86],sh:[66,48],head:[62,30],legs:[[[58,108],[56,131]],[[72,108],[76,131]]],arms:[[[78,34],[78,18]]],dbs:[[78,14]]},
@@ -477,32 +506,32 @@ const GYM = [
 
 const PROGRAMS = {
   kettlebell: {
-    id:'kettlebell', name:'Kettlebell', short:'Kettlebell', sub:'6 lifts · 45 min',
-    eyebrow:'Once a week / no machines',
-    ex:KETTLEBELL, pairs:null, scheme:'Straight sets',
+    id:'kettlebell', name:'Kettlebell', short:'Kettlebell', sub:'6 mouvements · 45 min',
+    eyebrow:'Une fois par semaine / sans machine',
+    ex:KETTLEBELL, pairs:null, scheme:'Séries droites',
     rests:{side:30, set:60, lift:90},
-    restNote:'Rest 30s between sides, 60s between sets, 90s between lifts. Tap any lift to jump straight to it — the session only ends once every lift is done or skipped.',
-    restCue:'Breathe through the nose. Set the bell down — don\u2019t hold it through the rest.',
+    restNote:'30 s entre les côtés, 60 s entre les séries, 90 s entre les mouvements. Touche un mouvement pour y aller directement — la séance finit quand chacun est fait ou passé.',
+    restCue:'Respire par le nez. Dépose le kettlebell — le garde pas pendant le repos.',
     step:2,
     warmup:{mins:4, items:[
-      {name:'Hip hinge, no weight', dose:'15 reps', note:'Hands on the crease, push the hips back until the hamstrings load.'},
-      {name:'Halo with the light bell', dose:'5 each way', note:'Wakes up the shoulders before the press and get-up.'},
-      {name:'Deadstop swings, light', dose:'2 × 8', note:'Same pattern, half the load — the real warm-up for the first lift.'}
+      {name:'Charnière de hanches, sans poids', dose:'15 rép.', note:'Mains dans le pli, pousse les hanches vers l’arrière jusqu’à sentir les ischio-jambiers.'},
+      {name:'Halo avec le kettlebell léger', dose:'5 de chaque côté', note:'Réveille les épaules avant le développé et le levé turc.'},
+      {name:'Swings arrêtés, léger', dose:'2 × 8', note:'Même patron, la moitié de la charge — le vrai échauffement du premier mouvement.'}
     ]}
   },
   gym: {
-    id:'gym', name:'Gym', short:'Gym', sub:'3 supersets · 45 min',
-    eyebrow:'Once a week / full gym',
-    ex:GYM, pairs:[[0,1],[2,3],[4,5]], scheme:'3 × 8–10, paired',
+    id:'gym', name:'Gym', short:'Gym', sub:'3 superséries · 45 min',
+    eyebrow:'Une fois par semaine / gym complet',
+    ex:GYM, pairs:[[0,1],[2,3],[4,5]], scheme:'3 × 8–10, en paires',
     rests:{within:30, between:120, side:0},
-    restNote:'Three supersets of two. 30s between the paired lifts, 120s after each round. Six compounds, no isolation — arms and calves get worked by the presses, pulls and hinge.',
-    restCue:'Set up the next station while you wait. Last set of each pair should finish close to failure.',
+    restNote:'Trois superséries de deux. 30 s entre les mouvements jumelés, 120 s après chaque tour. Six composés, pas d’isolation — les bras et les mollets travaillent dans les poussées, les tirages et la charnière.',
+    restCue:'Prépare le prochain poste pendant l’attente. La dernière série de chaque paire devrait finir proche de l’échec.',
     step:5, stepFrom:30,
     warmup:{mins:6, items:[
-      {name:'Bike, row or brisk walk', dose:'3 min', note:'Enough to break a light sweat. Do not skip this one.'},
-      {name:'Band pull-apart', dose:'2 × 15', note:'Preps the mid-back for the row, pulldown and bench.'},
-      {name:'Bodyweight hip hinge', dose:'15 reps', note:'Then one empty-bar set of 10 before the RDL.'},
-      {name:'Split-stance knee bend', dose:'8 / side', note:'Rehearses the Bulgarian without the dumbbells.'}
+      {name:'Vélo, rameur ou marche rapide', dose:'3 min', note:'Assez pour une légère sueur. Saute pas celui-là.'},
+      {name:'Écartés à l’élastique', dose:'2 × 15', note:'Prépare le milieu du dos pour le rowing, le tirage et le développé.'},
+      {name:'Charnière de hanches, au poids du corps', dose:'15 rép.', note:'Puis une série à la barre vide de 10 avant le soulevé roumain.'},
+      {name:'Flexion en fente', dose:'8 / côté', note:'Répète la fente bulgare sans les haltères.'}
     ]}
   }
 };
@@ -586,35 +615,63 @@ const KEYS = p => p === 'kettlebell'
   : {session:'kb.session.'+p, weights:'kb.weights.'+p, weightsLegacy:null, history:'kb.history.'+p};
 let K = KEYS(PROG.id);
 
-const K_A2HS = 'foundry.a2hs.dismissed', K_CODE = 'foundry.code';
-const CODE_CHARS = 'ACDEFGHJKLMNPQRTUVWXY34679';
-function makeCode(){
-  let s = '';
-  const r = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(9)) : null;
-  for(let i=0;i<9;i++) s += CODE_CHARS[(r ? r[i] : Math.floor(Math.random()*256)) % CODE_CHARS.length];
-  return s.slice(0,3)+'-'+s.slice(3,6)+'-'+s.slice(6);
-}
-const cleanCode = v => String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,9);
-const fmtCode = v => { const c = cleanCode(v); return c.length===9 ? c.slice(0,3)+'-'+c.slice(3,6)+'-'+c.slice(6) : c; };
-function myCode(){
-  let c = localStorage.getItem(K_CODE);
-  if(!c || cleanCode(c).length !== 9){ c = makeCode(); localStorage.setItem(K_CODE, c); }
-  return c;
-}
-function adoptCode(v){
-  const c = cleanCode(v);
-  if(c.length !== 9) return false;
-  localStorage.setItem(K_CODE, fmtCode(c));
-  location.reload();
-  return true;
-}
+const K_A2HS = 'foundry.a2hs.dismissed';
 const pair = (v, fb) => Array.isArray(v) ? [v[0]||fb, v[1]||v[0]||fb] : (typeof v === 'number' ? [v,v] : [fb,fb]);
 function normWeights(raw, list){
   list = list || EX;
   return list.map((e,i)=> pair(raw && raw[i], e.kg));
 }
-let weights = normWeights(readJSON(K.weights, null) || (K.weightsLegacy ? readJSON(K.weightsLegacy, null) : null));
-const saveWeights = () => { writeJSON(K.weights, weights); writeJSON(K.weights+'.at', Date.now()); };
+let weights = normWeights(null);
+let serverState = null;
+const remote = { error:'' };
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function sessionWhen(h){
+  if(h && h.loggedOn && /^\d{4}-\d{2}-\d{2}$/.test(h.loggedOn)){
+    const [y,m,d] = h.loggedOn.split('-').map(Number);
+    return new Date(y, m-1, d);
+  }
+  return new Date(h && h.date || Date.now());
+}
+function localISODate(d){
+  d = d || new Date();
+  const z = n => String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());
+}
+async function api(path, method, body){
+  const res = await fetch(path, {
+    method: method || 'GET',
+    headers: body ? {'content-type':'application/json'} : undefined,
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.error || 'api');
+  return data;
+}
+function applyProgramData(id){
+  const slice = serverState && serverState.programs && serverState.programs[id];
+  weights = normWeights(slice && slice.weights);
+  history = (slice && slice.history) || [];
+}
+function rememberSlice(){
+  if(!serverState) serverState = { programs:{}, streak:{current:0, best:0}, viewer:{name:'David'} };
+  if(!serverState.programs) serverState.programs = {};
+  if(!serverState.programs[state.program]) serverState.programs[state.program] = { weights:null, history:[] };
+  serverState.programs[state.program].weights = weights.map(w => [w[0], w[1]]);
+  serverState.programs[state.program].history = history;
+}
+async function hydrate(){
+  serverState = await api('/api/state?today='+encodeURIComponent(localISODate()));
+  applyProgramData(state.program);
+  remote.error = '';
+}
+const saveWeights = () => {
+  rememberSlice();
+  api('/api/weights', 'PUT', { program: state.program, weights: weights.map(w => [w[0], w[1]]) }).catch(()=>{
+    remote.error = 'La charge n’a pas été enregistrée.';
+  });
+};
 const kgText = i => (EX[i].perSide && weights[i][0] !== weights[i][1]) ? weights[i][0]+'/'+weights[i][1]+' kg' : weights[i][0]+' kg';
 function tonnage(logged, w, list){
   list = list || EX; w = w || weights;
@@ -625,7 +682,7 @@ function tonnage(logged, w, list){
     return a + (Math.ceil(n/2)*p[0] + Math.floor(n/2)*p[1]) / 2;
   },0));
 }
-let history = readJSON(K.history, []);
+let history = [];
 
 const state = {
   program: PROG.id,
@@ -671,9 +728,9 @@ function switchProgram(id){
   localStorage.setItem(K_PROGRAM, id);
   PROG = PROGRAMS[id]; EX = PROG.ex; K = KEYS(id);
   totalTaps = EX.reduce((a,_,i)=>a+taps(i),0);
-  weights = normWeights(readJSON(K.weights, null) || (K.weightsLegacy ? readJSON(K.weightsLegacy, null) : null));
-  history = readJSON(K.history, []);
-  state.program = id; state.view = 'overview'; state.ex = 0;
+  state.program = id;
+  applyProgramData(id);
+  state.view = 'overview'; state.ex = 0;
   state.logged = EX.map(()=>0); state.status = EX.map(()=>'pending'); state.effort = EX.map(()=>null);
   state.accum = 0; state.runningSince = null; state.restEndsAt = null;
   applySaved(restoreSession(K));
@@ -685,75 +742,15 @@ function paintHeader(){
   document.getElementById('progEyebrow').textContent = PROG.eyebrow;
 }
 
-/* ---------- SYNC BRIDGE (Firebase, optional) ---------- */
-const sync = { state:'off', at:0, pushFn:null };
-const SYNC_TEXT = {
-  off:'Local only — this device',
-  connecting:'Connecting…',
-  ok:'Synced across devices',
-  offline:'Offline — will sync when back',
-  error:'Sync unavailable — saved locally'
-};
-function syncLine(){
-  const el = document.getElementById('syncLine');
-  if(!el) return;
-  const cls = sync.state==='ok' ? 'ok' : sync.state==='connecting' ? 'wait' : '';
-  const when = (sync.state==='ok' && sync.at) ? ' · '+new Date(sync.at).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'}) : '';
-  el.className = 'sync-line '+cls;
-  el.innerHTML = '<span class="sync-dot"></span><span>'+SYNC_TEXT[sync.state]+when+'</span>';
+function viewerLine(){
+  const name = serverState && serverState.viewer && serverState.viewer.name ? serverState.viewer.name : 'David';
+  const streak = (serverState && serverState.streak) || { current:0, best:0 };
+  const bit = streak.current
+    ? streak.current+' jour'+(streak.current > 1 ? 's' : '')+' de suite'
+    : 'série à repartir';
+  return '<p class="sync-line ok"><span class="sync-dot"></span><span>'+esc(name)+' · '+bit+'</span></p>'
+    + (remote.error ? '<p class="footnote" style="color:var(--accent-700)">'+esc(remote.error)+'</p>' : '');
 }
-function mergeHistory(a, b){
-  const byDate = {};
-  (a||[]).concat(b||[]).forEach(h => {
-    if(!h || !h.date) return;
-    const k = String(h.date);
-    if(!byDate[k] || (h.effort && !byDate[k].effort)) byDate[k] = h;
-  });
-  return Object.keys(byDate).map(k=>byDate[k]).sort((x,y)=> y.date - x.date).slice(0,24);
-}
-function localSnapshot(){
-  const programs = {};
-  Object.keys(PROGRAMS).forEach(p => {
-    const kk = KEYS(p);
-    programs[p] = {
-      history: p === state.program ? history : readJSON(kk.history, []),
-      weights: p === state.program ? weights : readJSON(kk.weights, null)
-    };
-  });
-  return { programs: programs, history: programs.kettlebell.history, weights: programs.kettlebell.weights, updatedAt: Date.now() };
-}
-function pushSync(){ if(sync.pushFn){ try{ sync.pushFn(localSnapshot()); }catch(e){} } }
-window.KB = {
-  code: myCode,
-  onPush(fn){ sync.pushFn = fn; },
-  status(st){ sync.state = st; if(st==='ok') sync.at = Date.now(); syncLine(); },
-  snapshot: localSnapshot,
-  applyRemote(remote){
-    if(!remote) return;
-    const incoming = remote.programs || { kettlebell: { history: remote.history, weights: remote.weights } };
-    let changed = false;
-    Object.keys(PROGRAMS).forEach(p => {
-      const inc = incoming[p]; if(!inc) return;
-      const kk = KEYS(p);
-      const mine = p === state.program ? history : readJSON(kk.history, []);
-      const merged = mergeHistory(mine, inc.history);
-      if(JSON.stringify(merged) !== JSON.stringify(mine)){
-        writeJSON(kk.history, merged);
-        if(p === state.program){ history = merged; changed = true; }
-      }
-      if(inc.weights && (remote.updatedAt||0) > (readJSON(kk.weights+'.at', 0) || 0)){
-        const nw = normWeights(inc.weights, PROGRAMS[p].ex);
-        if(JSON.stringify(nw) !== JSON.stringify(readJSON(kk.weights, null))){
-          writeJSON(kk.weights, nw);
-          if(p === state.program){ weights = nw; changed = true; }
-        }
-      }
-    });
-    sync.state = 'ok'; sync.at = Date.now();
-    if(changed && (state.view === 'overview' || state.view === 'history')) render();
-    else syncLine();
-  }
-};
 
 /* ---------- CLOCKS ---------- */
 const fmt = s => String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.max(0,Math.floor(s%60))).padStart(2,'0');
@@ -818,7 +815,7 @@ function nextPending(from){
   for(let i=0;i<from;i++) if(state.status[i]==='pending' && state.logged[i]<taps(i)) return i;
   return -1;
 }
-const sideLabel = (i, n) => EX[i].perSide ? (n % 2 === 0 ? 'Left' : 'Right') : null;
+const sideLabel = (i, n) => EX[i].perSide ? (n % 2 === 0 ? 'Gauche' : 'Droit') : null;
 
 function beginRest(sec, label, kind){
   if(!sec){ state.restEndsAt = null; render(); persist(); return; }
@@ -845,13 +842,13 @@ function logSet(){
     const partner = pr[0] === i ? pr[1] : pr[0];
     if(pr[0] === i && openLift(partner)){
       state.ex = partner;
-      beginRest(PROG.rests.within, EX[partner].name + ' — set ' + setNo(partner), 'within');
+      beginRest(PROG.rests.within, EX[partner].name + ' — série ' + setNo(partner), 'within');
       persist(); return;
     }
     const back = pr.filter(openLift)[0];
     if(back !== undefined){
       state.ex = back;
-      beginRest(PROG.rests.between, EX[back].name + ' — set ' + setNo(back), 'round');
+      beginRest(PROG.rests.between, EX[back].name + ' — série ' + setNo(back), 'round');
       persist(); return;
     }
     const nx = nextPending(0);
@@ -869,8 +866,8 @@ function logSet(){
     beginRest(PROG.rests.lift, EX[nx].name, 'lift');
     return;
   }
-  if(ex.perSide && n % 2 === 1) beginRest(PROG.rests.side, ex.name + ' — right side', 'side');
-  else beginRest(PROG.rests.set, ex.name + ' — set ' + setNo(i), 'set');
+  if(ex.perSide && n % 2 === 1) beginRest(PROG.rests.side, ex.name + ' — côté droit', 'side');
+  else beginRest(PROG.rests.set, ex.name + ' — série ' + setNo(i), 'set');
   persist();
 }
 function setLogged(i, n){
@@ -902,19 +899,31 @@ function finish(force){
   }
   pauseStopwatch(); releaseWakeLock();
   state.restEndsAt = null; state.view = 'finished';
-  const entry = {
-    date: Date.now(), secs: elapsed(), program: PROG.id,
-    sets: state.logged.reduce((a,n,i)=> a + Math.floor(n/(EX[i].perSide?2:1)), 0),
-    lifts: state.status.filter(s=>s==='done').length,
-    tonnage: tonnage(state.logged),
-    weights: weights.map(w=>w.slice()),
-    effort: state.effort.slice()
-  };
-  history = [entry].concat(history).slice(0,24);
-  writeJSON(K.history, history);
-  pushSync();
-  localStorage.removeItem(K.session);
+  remote.error = '';
+  remote.saving = true;
   render();
+  const payload = {
+    program: PROG.id,
+    secs: elapsed(),
+    loggedOn: localISODate(),
+    today: localISODate(),
+    logged: state.logged.slice(),
+    effort: state.effort.slice(),
+    weights: weights.map(w => [w[0], w[1]])
+  };
+  api('/api/sessions', 'POST', payload).then(saved => {
+    remote.saving = false;
+    history = saved.history || [];
+    if(!serverState) serverState = { programs:{}, streak:saved.streak, viewer:{name:'David'} };
+    serverState.streak = saved.streak;
+    rememberSlice();
+    localStorage.removeItem(K.session);
+    render();
+  }).catch(()=>{
+    remote.saving = false;
+    remote.error = 'La séance n’a pas été enregistrée. Réessaie.';
+    render();
+  });
 }
 function resetAll(){
   state.ex = 0; state.logged = EX.map(()=>0); state.status = EX.map(()=>'pending'); state.effort = EX.map(()=>null);
@@ -936,11 +945,16 @@ function bumpWeight(i, side, d){
   const step = loadStep(i);
   const v = Math.max(step, Math.round((weights[i][side] + (d > 0 ? step : -step)) * 2) / 2);
   if(EX[i].perSide) weights[i][side] = v; else weights[i] = [v,v];
-  saveWeights(); pushSync(); render();
+  saveWeights(); render();
 }
 function rate(i, val){
   state.effort[i] = state.effort[i] === val ? null : val;
-  if(history[0]){ history[0].effort = state.effort.slice(); writeJSON(K.history, history); pushSync(); }
+  if(history[0]) history[0].effort = state.effort.slice();
+  api('/api/sessions/latest', 'PATCH', {
+    program: PROG.id, effort: state.effort.slice(), today: localISODate()
+  }).then(saved => {
+    if(saved.history){ history = saved.history; rememberSlice(); }
+  }).catch(()=>{ remote.error = 'Le ressenti n’a pas été enregistré.'; render(); });
   render();
 }
 
@@ -967,7 +981,7 @@ function exRow(e, i, opts){
   const st = state.status[i];
   const setsDone = Math.floor(state.logged[i]/(e.perSide?2:1));
   const color = st==='done' ? 'var(--accent)' : st==='skipped' ? 'var(--n500)' : 'var(--n600)';
-  const label = st==='done' ? 'Done' : st==='skipped' ? 'Skipped' : (state.logged[i]>0 ? setsDone+'/'+e.sets : '');
+  const label = st==='done' ? 'Fait' : st==='skipped' ? 'Passé' : (state.logged[i]>0 ? setsDone+'/'+e.sets : '');
   return '<button class="row" style="animation-delay:'+(i*55)+'ms" data-jump="'+i+'">'
     + '<p class="row-num" style="color:'+(st==='done'?'var(--accent)':'var(--n500)')+'">'+(opts&&opts.tag ? opts.tag : String(i+1).padStart(2,'0'))+'</p>'
     + '<div class="row-art">'+svgWrap(art(e.pose,true))+'</div>'
@@ -984,53 +998,62 @@ function renderOverview(){
   let rows = '';
   if(PROG.pairs){
     rows = PROG.pairs.map((pr, pi) =>
-      '<p class="pair-label"><span>Superset '+(pi+1)+'</span><span>'
-      + (pi < PROG.pairs.length-1 ? PROG.rests.within+'s between · '+PROG.rests.between+'s after' : PROG.rests.within+'s between')
+      '<p class="pair-label"><span>Supersérie '+(pi+1)+'</span><span>'
+      + (pi < PROG.pairs.length-1 ? PROG.rests.within+' s entre · '+PROG.rests.between+' s après' : PROG.rests.within+' s entre')
       + '</span></p>'
       + pr.map((i,k)=> exRow(EX[i], i, {tag:(pi+1)+String.fromCharCode(65+k)})).join('')
     ).join('');
   } else {
-    rows = '<p class="section-label">The order</p>' + EX.map((e,i)=>exRow(e,i)).join('');
+    rows = '<p class="section-label">L’ordre</p>' + EX.map((e,i)=>exRow(e,i)).join('');
   }
 
   const last = history[0];
+  const streak = (serverState && serverState.streak) || {current:0, best:0};
+  const repsSum = history.reduce((a,h)=> a + (h.reps||0), 0);
+  const series = history.slice(0, 8).reverse();
+  const maxT = Math.max.apply(null, series.map(h=>h.tonnage||0).concat([1]));
+  const bars = series.map(h=>'<div class="spark-col"><div class="spark-bar'+(h.tonnage?'':' dim')+'" style="height:'+Math.max(4,((h.tonnage||0)/maxT)*100)+'%"></div></div>').join('');
+  const chart = history.length
+    ? '<p class="section-label">Tonnage des dernières séances</p><div class="spark">'+bars+'</div>'
+    : '';
   const lastLine = last
-    ? '<div class="hist-row"><span>Last session · '+new Date(last.date).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'</span><span>'+fmt(last.secs)+' · '+last.sets+' sets</span></div>'
+    ? '<div class="hist-row"><span>Dernière séance · '+sessionWhen(last).toLocaleDateString('fr-CA',{month:'short',day:'numeric'})+'</span><span>'+fmt(last.secs)+' · '+last.sets+' séries · '+(last.reps||0)+' rép.</span></div>'
     : '';
   const resume = inProgress
-    ? '<div class="resume-note"><p><strong>Session in progress.</strong> '+loggedSets+' set'+(loggedSets===1?'':'s')+' logged, '+fmt(elapsed())+' on the clock.</p><button class="text-btn" id="discardBtn">Discard</button></div>'
+    ? '<div class="resume-note"><p><strong>Séance en cours.</strong> '+loggedSets+' série'+(loggedSets===1?'':'s')+' notée'+(loggedSets===1?'':'s')+', '+fmt(elapsed())+' au chrono.</p><button class="text-btn" id="discardBtn">Jeter</button></div>'
     : '';
 
   const standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   const a2hs = (!standalone && !localStorage.getItem(K_A2HS))
-    ? '<div class="a2hs"><p><strong>Add it to your home screen.</strong> Share → Add to Home Screen — it launches full screen and keeps working with no signal.</p><button class="text-btn" id="a2hsBtn">Got it</button></div>'
+    ? '<div class="a2hs"><p><strong>Ajoute-le à l’écran d’accueil.</strong> Partager → Sur l’écran d’accueil. Plein écran, comme une app sur ton cellulaire.</p><button class="text-btn" id="a2hsBtn">Compris</button></div>'
     : '';
 
   const wu = PROG.warmup;
   const wuOpen = localStorage.getItem('kb.warm.'+PROG.id+'.open') === '1';
   const warmup = wu ? '<div class="warm">'
     + '<button class="warm-head" id="warmToggle"><div>'
-    + '<p class="warm-title">Warm-up · '+wu.mins+' min</p>'
-    + '<p class="warm-sub">'+wu.items.length+' movements before the first lift</p></div>'
+    + '<p class="warm-title">Échauffement · '+wu.mins+' min</p>'
+    + '<p class="warm-sub">'+wu.items.length+' mouvements avant le premier levé</p></div>'
     + '<span class="warm-chev">'+(wuOpen?'−':'+')+'</span></button>'
     + '<div class="warm-body" id="warmBody"'+(wuOpen?'':' hidden')+'>'
     + wu.items.map((w,k)=>'<div class="warm-item"><p class="warm-n">'+(k+1)+'</p>'
       + '<div><p class="warm-name">'+w.name+'</p><p class="warm-note">'+w.note+'</p></div>'
       + '<p class="warm-dose">'+w.dose+'</p></div>').join('')
-    + '<p class="warm-foot">Once a week means you arrive cold. '+wu.mins+' minutes here is the cheapest injury insurance in the session.</p>'
+    + '<p class="warm-foot">Une fois par semaine, tu arrives froid. '+wu.mins+' minutes ici, c’est l’assurance la moins chère de la séance.</p>'
     + '</div></div>' : '';
 
   document.getElementById('main').innerHTML = programPicker()
-    + '<div class="stat-row">'
-    + '<div class="stat"><p class="stat-label">Lifts done</p><p class="stat-val">'+done+'<small>/'+EX.length+'</small></p></div>'
-    + '<div class="stat"><p class="stat-label">Sessions</p><p class="stat-val">'+history.length+'<small> logged</small></p></div>'
-    + '<div class="stat"><p class="stat-label">Volume</p><p class="stat-val">'+EX.reduce((a,e)=>a+e.sets,0)+'<small> sets</small></p></div>'
-    + '</div>' + a2hs + resume + warmup + rows
+    + '<div class="stat-row quad">'
+    + '<div class="stat"><p class="stat-label">Séances</p><p class="stat-val">'+history.length+'</p></div>'
+    + '<div class="stat"><p class="stat-label">Jours de suite</p><p class="stat-val">'+streak.current+'</p></div>'
+    + '<div class="stat"><p class="stat-label">Répétitions</p><p class="stat-val">'+repsSum+'</p></div>'
+    + '<div class="stat"><p class="stat-label">Record</p><p class="stat-val">'+streak.best+'<small> j</small></p></div>'
+    + '</div>' + chart + a2hs + resume + warmup + rows
     + '<hr class="hr">' + lastLine
-    + (history.length ? '<button class="howto-link" id="histLink" style="margin-top:16px"><span>▤</span><span>Session history — '+history.length+' logged</span></button>' : '')
-    + '<p class="footnote">'+PROG.restNote+'</p>'
-    + '<button class="howto-link" id="howtoLink"><span>▶</span><span>How to do these — video guide</span></button>'
-    + '<p class="sync-line" id="syncLine"></p>';
+    + (history.length ? '<button class="howto-link" id="histLink" style="margin-top:16px"><span>▤</span><span>Historique — '+history.length+' séance'+(history.length>1?'s':'')+'</span></button>' : '<p class="footnote">Aucune séance enregistrée. La première reste ici, même après un rechargement.</p>')
+    + '<p class="footnote">'+PROG.restNote+' Mouvements faits aujourd’hui : '+done+'/'+EX.length+'.</p>'
+    + '<button class="howto-link" id="howtoLink"><span>▶</span><span>Comment les faire — vidéos</span></button>'
+    + viewerLine();
 
   const wt = document.getElementById('warmToggle');
   if(wt) wt.addEventListener('click', ()=>{
@@ -1047,15 +1070,14 @@ function renderOverview(){
   const ab = document.getElementById('a2hsBtn');
   if(ab) ab.addEventListener('click', ()=>{ localStorage.setItem(K_A2HS,'1'); render(); });
 
-  syncLine();
-  setCta('<button class="btn btn-primary" id="startBtn"><span>'+(inProgress?'Resume session':'Start session')+'</span><span>→</span></button>', {startBtn:startSession});
+  setCta('<button class="btn btn-primary" id="startBtn"><span>'+(inProgress?'Reprendre la séance':'Commencer la séance')+'</span><span>→</span></button>', {startBtn:startSession});
 }
 
 function sessionTop(){
   const loggedTaps = state.logged.reduce((a,b)=>a+b,0);
   return '<div class="sess-top">'
-    + '<button class="exit-link" id="exitBtn">← Overview</button>'
-    + '<div class="sess-meta"><p class="sess-label">'+loggedTaps+'/'+totalTaps+' logged</p>'
+    + '<button class="exit-link" id="exitBtn">← Aperçu</button>'
+    + '<div class="sess-meta"><p class="sess-label">'+loggedTaps+'/'+totalTaps+' notées</p>'
     + '<p class="sess-clock" id="sessClockVal">'+fmt(elapsed())+'</p></div></div>'
     + '<div class="progress-track"><div class="progress-fill" style="width:'+(loggedTaps/totalTaps*100).toFixed(1)+'%"></div></div>';
 }
@@ -1071,7 +1093,7 @@ function partnerBlock(i){
   for(let s=0;s<e.sets;s++) dots += '<span class="partner-dot'+(s<setsDone?' filled':'')+'"></span>';
   return '<button class="partner" data-jump="'+other+'">'
     + '<div class="partner-art">'+svgWrap(art(e.pose,true))+'</div>'
-    + '<div><p class="partner-label">'+(pr[0]===other?'Paired with — first':'Paired with — second')+'</p>'
+    + '<div><p class="partner-label">'+(pr[0]===other?'En paire — en premier':'En paire — en deuxième')+'</p>'
     + '<p class="partner-name">'+e.name+'</p></div>'
     + '<span class="partner-dots">'+dots+'</span></button>';
 }
@@ -1085,7 +1107,7 @@ function renderLifting(trans){
     for(let k=0; k<per; k++){
       const idx = s*per + k;
       const cls = 'set-dot' + (idx<n?' filled':'') + (idx===n?' current':'') + (idx===state.lastPoppedDot?' pop':'');
-      grp += '<button class="'+cls+'" data-dot="'+idx+'">'+(idx<n ? '✓' : (ex.perSide ? (k?'R':'L') : (s+1)))+'</button>';
+      grp += '<button class="'+cls+'" data-dot="'+idx+'">'+(idx<n ? '✓' : (ex.perSide ? (k?'D':'G') : (s+1)))+'</button>';
     }
     dots += '<div class="set-pair">'+grp+'</div>';
   }
@@ -1097,53 +1119,53 @@ function renderLifting(trans){
   const prevTxt = prevW ? (prevW[0] === prevW[1] ? prevW[0]+' kg' : prevW[0]+'/'+prevW[1]+' kg') : null;
   const bump = loadStep(i) + ' kg';
   const suggest = !prevTxt ? null
-    : prevEffort === 'easy'  ? 'Last session '+prevTxt+' · felt easy — go up '+bump
-    : prevEffort === 'hard'  ? 'Last session '+prevTxt+' · felt hard — hold or drop '+bump
-    : prevEffort === 'right' ? 'Last session '+prevTxt+' · felt right'
-    : 'Last session '+prevTxt;
-  const stepTxt = loadStep(i) + ' kg steps';
+    : prevEffort === 'easy'  ? 'Dernière séance '+prevTxt+' · trop facile — monte de '+bump
+    : prevEffort === 'hard'  ? 'Dernière séance '+prevTxt+' · trop dur — garde ou baisse de '+bump
+    : prevEffort === 'right' ? 'Dernière séance '+prevTxt+' · c’était correct'
+    : 'Dernière séance '+prevTxt;
+  const stepTxt = 'paliers de ' + loadStep(i) + ' kg';
   const loadCtl = k => '<div class="load-ctl">'
     + '<span class="load-side">'+(ex.perSide ? (k?'R':'L') : '')+'</span>'
-    + '<button class="step-btn" data-kg="'+k+'|-1" aria-label="Decrease load">−</button>'
+    + '<button class="step-btn" data-kg="'+k+'|-1" aria-label="Baisser la charge">−</button>'
     + '<p class="load-val">'+weights[i][k]+'<span> kg</span></p>'
-    + '<button class="step-btn" data-kg="'+k+'|1" aria-label="Increase load">+</button></div>';
+    + '<button class="step-btn" data-kg="'+k+'|1" aria-label="Monter la charge">+</button></div>';
 
   const pi = pairIndex(i);
   const eyebrowText = pi >= 0
-    ? 'Superset '+(pi+1)+' of '+PROG.pairs.length+' · '+(PROG.pairs[pi][0]===i ? 'first lift' : 'second lift')
-    : 'Lift '+(i+1)+' of '+EX.length;
+    ? 'Supersérie '+(pi+1)+' de '+PROG.pairs.length+' · '+(PROG.pairs[pi][0]===i ? 'premier mouvement' : 'deuxième mouvement')
+    : 'Mouvement '+(i+1)+' de '+EX.length;
 
   document.getElementById('main').innerHTML = sessionTop()
     + '<div class="stage '+(trans==='fwd'?'slide-fwd':trans==='back'?'slide-back':'')+'">'
     + '<div class="stage-head"><div><p class="stage-eyebrow">'
-    + '<button class="step-btn" id="prevLift" '+(i===0?'disabled':'')+' aria-label="Previous lift">‹</button>'
+    + '<button class="step-btn" id="prevLift" '+(i===0?'disabled':'')+' aria-label="Mouvement précédent">‹</button>'
     + '<span>'+eyebrowText+'</span>'
-    + '<button class="step-btn" id="nextLift" '+(i===EX.length-1?'disabled':'')+' aria-label="Next lift">›</button>'
+    + '<button class="step-btn" id="nextLift" '+(i===EX.length-1?'disabled':'')+' aria-label="Mouvement suivant">›</button>'
     + '</p><h2 class="stage-name">'+ex.name+'</h2></div>'
     + '<p class="stage-scheme">'+ex.sets+' × '+ex.reps+'</p></div>'
     + '<div class="stage-visual"><div class="stage-art">'+svgWrap(art(ex.pose,false))+'</div>'
-    + '<div class="stage-side"><div><p class="mlabel">Primary</p><p class="mname">'+ex.muscle+'</p></div>'
-    + (nextSide ? '<div><p class="mlabel">Next</p><p class="mname">'+nextSide+' side</p></div>' : '')
-    + '<a class="text-btn" href="'+ex.video+'" target="_blank" rel="noopener noreferrer">▶ Watch form ↗</a></div></div>'
-    + '<div class="load-row"><div><p class="mlabel">Load</p>'
-    + (suggest ? '<p class="load-last">'+suggest+'</p>' : '<p class="load-last">Set the weight you\'re using</p>')
+    + '<div class="stage-side"><div><p class="mlabel">Principal</p><p class="mname">'+ex.muscle+'</p></div>'
+    + (nextSide ? '<div><p class="mlabel">Prochain</p><p class="mname">Côté '+nextSide.toLowerCase()+'</p></div>' : '')
+    + '<a class="text-btn" href="'+ex.video+'" target="_blank" rel="noopener noreferrer">▶ Voir la forme ↗</a></div></div>'
+    + '<div class="load-row"><div><p class="mlabel">Charge</p>'
+    + (suggest ? '<p class="load-last">'+suggest+'</p>' : '<p class="load-last">Le poids que tu utilises</p>')
     + '<p class="load-last" style="color:var(--n500)">'+stepTxt+'</p>'
     + '</div><div class="load-steppers">'+(ex.perSide ? loadCtl(0)+loadCtl(1) : loadCtl(0))+'</div></div>'
     + partnerBlock(i)
     + cues
     + '<div class="set-row"><div class="set-dots">'+dots+'</div>'
-    + '<p class="sets-line">'+setsDone+' of '+ex.sets+' sets'+(nextSide?' · '+nextSide+' next':'')+'</p></div>'
-    + '<p class="dots-hint">Tap any box to correct the count.</p>'
-    + '<div class="stage-foot"><button class="text-btn" id="undoBtn" '+(n===0?'style="opacity:.35"':'')+'>↺ Undo last</button>'
-    + '<span style="display:flex;gap:18px"><button class="text-btn" id="skipBtn">Skip this lift →</button>'
-    + '<button class="text-btn" id="endBtn" style="color:var(--accent-700)">End session</button></span></div>'
+    + '<p class="sets-line">'+setsDone+' de '+ex.sets+' séries'+(nextSide?' · '+nextSide.toLowerCase()+' ensuite':'')+'</p></div>'
+    + '<p class="dots-hint">Touche une case pour corriger le compte.</p>'
+    + '<div class="stage-foot"><button class="text-btn" id="undoBtn" '+(n===0?'style="opacity:.35"':'')+'>↺ Annuler</button>'
+    + '<span style="display:flex;gap:18px"><button class="text-btn" id="skipBtn">Passer ce mouvement →</button>'
+    + '<button class="text-btn" id="endBtn" style="color:var(--accent-700)">Terminer</button></span></div>'
     + '</div>';
 
   document.getElementById('exitBtn').addEventListener('click', exitToOverview);
   document.getElementById('skipBtn').addEventListener('click', skipLift);
   document.getElementById('endBtn').addEventListener('click', ()=>{
     const pend = state.status.filter((s,k)=> s==='pending' && state.logged[k]<taps(k)).length;
-    if(!pend || confirm(pend+' lift'+(pend>1?'s':'')+' still unfinished. End the session anyway?')) finish(true);
+    if(!pend || confirm(pend+' mouvement'+(pend>1?'s':'')+' pas fini'+(pend>1?'s':'')+'. Tu termines quand même?')) finish(true);
   });
   document.getElementById('undoBtn').addEventListener('click', undo);
   document.querySelectorAll('[data-kg]').forEach(el => el.addEventListener('click', ()=>{
@@ -1159,31 +1181,31 @@ function renderLifting(trans){
   }));
   state.lastPoppedDot = -1;
 
-  const label = ex.perSide ? 'Log '+(nextSide||'Left').toLowerCase()+' side' : 'Log set '+(setsDone+1);
+  const label = ex.perSide ? 'Noter le côté '+(nextSide||'Gauche').toLowerCase() : 'Noter la série '+(setsDone+1);
   setCta('<button class="btn btn-primary" id="logSetBtn"><span>'+label+'</span><span>✓</span></button>', {logSetBtn:logSet});
 }
 
 function renderResting(){
   const left = restLeft(), ex = EX[state.ex];
   const kindText = {
-    side:'Switch sides', lift:'Next lift', set:'Between sets',
-    within:'Switch stations', round:'Next round', pair:'Next superset'
-  }[state.restKind] || 'Rest';
+    side:'Changer de côté', lift:'Prochain mouvement', set:'Entre les séries',
+    within:'Changer de poste', round:'Prochain tour', pair:'Prochaine supersérie'
+  }[state.restKind] || 'Repos';
   document.getElementById('main').innerHTML = sessionTop()
     + '<div class="rest"><div class="rest-banner'+(left<=10?' urgent':'')+'" id="restBannerEl">'
-    + '<p class="rest-eyebrow"><span>Rest</span><span>'+kindText+'</span></p>'
+    + '<p class="rest-eyebrow"><span>Repos</span><span>'+kindText+'</span></p>'
     + '<p class="rest-clock" id="restClockVal">'+fmt(left)+'</p>'
     + '<div class="rest-track"><div class="rest-fill" id="restFillVal" style="width:'+(state.restTotal?(1-left/state.restTotal)*100:0).toFixed(1)+'%"></div></div></div>'
-    + '<div class="rest-next"><div><p class="mlabel">Up next</p><p class="rest-next-name">'+state.restNext+'</p></div>'
+    + '<div class="rest-next"><div><p class="mlabel">Ensuite</p><p class="rest-next-name">'+state.restNext+'</p></div>'
     + '<p class="sess-clock">'+kgText(state.ex)+'</p></div>'
     + '<div class="rest-preview"><div class="rest-preview-art">'+svgWrap(art(ex.pose,true))+'</div>'
     + '<p class="rest-cue">'+ex.cues[0]+'</p></div>'
     + '<p class="footnote">'+PROG.restCue+'</p></div>';
   document.getElementById('exitBtn').addEventListener('click', exitToOverview);
-  setCta('<p class="cta-hint">Resting — '+fmt(left)+' left</p>'
+  setCta('<p class="cta-hint">Repos — '+fmt(left)+' restantes</p>'
     + '<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px">'
-    + '<button class="btn btn-outline btn-sm" id="addRestBtn">+15s</button>'
-    + '<button class="btn btn-dark" id="skipRestBtn"><span>Skip rest</span><span>→</span></button></div>',
+    + '<button class="btn btn-outline btn-sm" id="addRestBtn">+15 s</button>'
+    + '<button class="btn btn-dark" id="skipRestBtn"><span>Passer le repos</span><span>→</span></button></div>',
     {addRestBtn: ()=>{ state.restEndsAt += 15000; state.restTotal += 15; tick(); persist(); },
      skipRestBtn: ()=> endRest(false)});
 }
@@ -1197,29 +1219,34 @@ function renderFinished(){
   const delta = prevSession ? sets - prevSession.sets : null;
   const rated = EX.map((e,i)=>{
     if(!state.logged[i]) return '';
+    const words = {easy:'Facile', right:'Correct', hard:'Dur'};
     const opts = ['easy','right','hard'].map(v =>
-      '<button class="rate-opt'+(state.effort[i]===v?' on':'')+'" data-rate="'+i+'|'+v+'">'+v+'</button>').join('');
+      '<button class="rate-opt'+(state.effort[i]===v?' on':'')+'" data-rate="'+i+'|'+v+'">'+words[v]+'</button>').join('');
     return '<div class="rate-row"><p class="rate-name">'+e.name+'</p><span class="rate-opts">'+opts+'</span></div>';
   }).join('');
   const log = EX.map((e,i)=>{
     const s = Math.floor(state.logged[i]/(e.perSide?2:1));
-    const st = state.status[i]==='skipped' ? 'Skipped' : (s===0 ? 'Not done' : s+'/'+e.sets+' sets · '+kgText(i));
+    const st = state.status[i]==='skipped' ? 'Passé' : (s===0 ? 'Pas fait' : s+'/'+e.sets+' séries · '+kgText(i));
     return '<tr><td>'+e.name+'</td><td>'+st+'</td></tr>';
   }).join('');
 
+  const streakNow = (serverState && serverState.streak) || {current:0, best:0};
   document.getElementById('main').innerHTML =
-    '<div class="finished"><div class="fin-banner"><p class="fin-eyebrow">'+PROG.name+' · session '+history.length+' complete</p>'
-    + '<h2 class="fin-title">Week<br>logged.</h2>'
-    + '<p class="fin-sub">'+(delta===null ? 'First one on the board.' : delta > 0 ? '+'+delta+' sets on last time.' : delta === 0 ? 'Matched last time, set for set.' : Math.abs(delta)+' sets down on last time — still logged.')+'</p></div>'
+    '<div class="finished"><div class="fin-banner"><p class="fin-eyebrow">'+PROG.name+' · séance '+(remote.saving ? '…' : history.length)+'</p>'
+    + '<h2 class="fin-title">Semaine<br>notée.</h2>'
+    + '<p class="fin-sub">'+(remote.saving ? 'Enregistrement…' : delta===null ? 'La première est au dossier.' : delta > 0 ? '+'+delta+' série'+(delta>1?'s':'')+' par rapport à la dernière.' : delta === 0 ? 'Même nombre de séries que la dernière.' : Math.abs(delta)+' série'+(Math.abs(delta)>1?'s':'')+' de moins — c’est noté.')+'</p></div>'
     + '<div class="fin-stats">'
-    + '<div class="fin-stat"><p class="fin-stat-label">Total time</p><p class="fin-stat-val">'+fmt(elapsed())+'</p></div>'
-    + '<div class="fin-stat"><p class="fin-stat-label">Lifts</p><p class="fin-stat-val">'+done+'<small>'+(skipped?' · '+skipped+' skipped':'')+'</small></p></div>'
-    + '<div class="fin-stat"><p class="fin-stat-label">Tonnage</p><p class="fin-stat-val">'+volume+'<small> kg·set</small></p></div>'
-    + '</div><p class="section-label">The log</p><table class="fin-log">'+log+'</table>'
-    + (rated.length ? '<p class="section-label">How did it feel?</p>' + rated : '')
-    + '<p class="fin-copy">Next one in seven days — same order. Whatever you marked <em>easy</em> comes back with a "go up" note.</p>'
-    + '<button class="btn btn-outline" id="restartBtn" style="border-color:var(--text)"><span>Back to overview</span><span>→</span></button></div>';
-  document.getElementById('restartBtn').addEventListener('click', resetAll);
+    + '<div class="fin-stat"><p class="fin-stat-label">Durée</p><p class="fin-stat-val">'+fmt(elapsed())+'</p></div>'
+    + '<div class="fin-stat"><p class="fin-stat-label">Mouvements</p><p class="fin-stat-val">'+done+'<small>'+(skipped?' · '+skipped+' passés':'')+'</small></p></div>'
+    + '<div class="fin-stat"><p class="fin-stat-label">Jours de suite</p><p class="fin-stat-val">'+streakNow.current+'</p></div>'
+    + '</div><p class="section-label">Le carnet</p><table class="fin-log">'+log+'</table>'
+    + (rated.length ? '<p class="section-label">Comment ça s’est senti?</p>' + rated : '')
+    + '<p class="fin-copy">Tonnage de cette séance : '+volume+' kg·série. La prochaine dans sept jours, même ordre. Ce que tu marques <em>facile</em> revient avec une note pour monter.</p>'
+    + (remote.error ? '<p class="footnote" style="color:var(--accent-700)">'+esc(remote.error)+'</p><button class="btn btn-primary" id="retrySave"><span>Réessayer l’enregistrement</span></button>' : '')
+    + '<button class="btn btn-outline" id="restartBtn" style="border-color:var(--text);margin-top:12px"><span>Retour à l’aperçu</span><span>→</span></button></div>';
+  document.getElementById('restartBtn').addEventListener('click', ()=>{ if(remote.error || remote.saving) exitToOverview(); else resetAll(); });
+  const retry = document.getElementById('retrySave');
+  if(retry) retry.addEventListener('click', ()=> finish(true));
   document.querySelectorAll('[data-rate]').forEach(el => el.addEventListener('click', ()=>{
     const p = el.dataset.rate.split('|'); rate(+p[0], p[1]);
   }));
@@ -1231,52 +1258,29 @@ function renderHistory(){
   const max = Math.max.apply(null, series.map(h=>h.tonnage||0).concat([1]));
   const bars = series.map(h=>'<div class="spark-col"><div class="spark-bar'+(h.tonnage?'':' dim')+'" style="height:'+Math.max(4,((h.tonnage||0)/max)*100)+'%"></div></div>').join('');
   const rows = history.map(h=>{
-    const t = h.tonnage ? h.tonnage+' kg·set' : '—';
-    return '<div class="hist-row"><span>'+new Date(h.date).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})
-      +'</span><span>'+fmt(h.secs)+' · '+h.sets+' sets · '+t+'</span></div>';
+    const used = (h.detail||[]).filter(d => d.setsDone > 0).map(d => d.kg && d.kg[0]).filter(n => typeof n === 'number');
+    const kilos = used.length ? used : (h.weights||[]).map(p => Array.isArray(p) ? p[0] : p).filter(n => typeof n === 'number');
+    const load = kilos.length ? (Math.min.apply(null, kilos) === Math.max.apply(null, kilos) ? kilos[0]+' kg' : Math.min.apply(null, kilos)+'–'+Math.max.apply(null, kilos)+' kg') : '—';
+    const t = h.tonnage ? h.tonnage+' kg·série' : '—';
+    return '<div class="hist-row"><span>'+sessionWhen(h).toLocaleDateString('fr-CA',{weekday:'short',month:'short',day:'numeric'})
+      +'</span><span>'+(h.reps||0)+' rép. · '+load+' · '+t+'</span></div>';
   }).join('');
   const best = history.reduce((a,h)=> Math.max(a, h.tonnage||0), 0);
+  const streak = (serverState && serverState.streak) || {current:0, best:0};
   document.getElementById('main').innerHTML =
-    '<div class="sess-top"><button class="exit-link" id="histBackBtn">← Overview</button>'
+    '<div class="sess-top"><button class="exit-link" id="histBackBtn">← Aperçu</button>'
     + '<p class="sess-label">'+PROG.name+'</p></div>'
     + '<div class="stat-row" style="border-top:none">'
-    + '<div class="stat"><p class="stat-label">Sessions</p><p class="stat-val">'+history.length+'</p></div>'
-    + '<div class="stat"><p class="stat-label">Best tonnage</p><p class="stat-val">'+best+'<small> kg·set</small></p></div>'
-    + '<div class="stat"><p class="stat-label">Last</p><p class="stat-val">'+(history[0]?fmt(history[0].secs):'—')+'</p></div>'
+    + '<div class="stat"><p class="stat-label">Séances</p><p class="stat-val">'+history.length+'</p></div>'
+    + '<div class="stat"><p class="stat-label">Meilleur tonnage</p><p class="stat-val">'+best+'<small> kg</small></p></div>'
+    + '<div class="stat"><p class="stat-label">Jours de suite</p><p class="stat-val">'+streak.current+'</p></div>'
     + '</div>'
-    + '<p class="section-label">Tonnage, last '+series.length+' sessions</p>'
+    + '<p class="section-label">Tonnage, '+series.length+' dernières séances</p>'
     + '<div class="spark">'+bars+'</div>'
-    + '<p class="section-label">The record</p>' + rows
-    + '<p class="footnote">Each program keeps its own record. Tonnage counts every logged set at the weight you used — the honest measure of whether the week actually got heavier.</p>'
-    + '<div class="code-box"><p class="mlabel">Your log code</p>'
-    + '<p class="code-val" id="codeVal">'+myCode()+'</p>'
-    + '<p class="code-copy">Both programs are backed up under this code. Write it down — enter it on another device, or after clearing Safari, to get this history back.</p>'
-    + '<div class="code-actions"><button class="text-btn" id="codeCopyBtn">Copy code</button>'
-    + '<button class="text-btn" id="codeUseBtn">Use another code</button></div>'
-    + '<div class="code-form" id="codeForm" hidden>'
-    + '<input class="code-input" id="codeInput" placeholder="ABC-DEF-GHJ" autocapitalize="characters" autocomplete="off" spellcheck="false">'
-    + '<button class="btn btn-outline btn-sm" id="codeGoBtn">Load</button></div></div>'
-    + '<p class="sync-line" id="syncLine"></p>';
+    + '<p class="section-label">Le dossier</p>' + (rows || '<p class="footnote">Rien d’enregistré pour ce programme.</p>')
+    + '<p class="footnote">Chaque programme garde son dossier, lié à ton compte. Le tonnage compte chaque série notée au poids utilisé.</p>'
+    + viewerLine();
   document.getElementById('histBackBtn').addEventListener('click', ()=>{ state.view='overview'; render('back'); });
-  document.getElementById('codeCopyBtn').addEventListener('click', e => {
-    const t = e.currentTarget;
-    const done = () => { t.textContent = 'Copied ✓'; setTimeout(()=>{ t.textContent = 'Copy code'; }, 1600); };
-    if(navigator.clipboard) navigator.clipboard.writeText(myCode()).then(done).catch(()=>{});
-    else done();
-  });
-  document.getElementById('codeUseBtn').addEventListener('click', ()=>{
-    const box = document.getElementById('codeForm');
-    box.hidden = !box.hidden;
-    if(!box.hidden) document.getElementById('codeInput').focus();
-  });
-  const goCode = ()=>{
-    const v = document.getElementById('codeInput').value;
-    if(cleanCode(v).length !== 9){ document.getElementById('codeInput').style.borderColor = 'var(--accent)'; return; }
-    if(confirm('Load the log for '+fmtCode(v)+'? This device will switch to that history.')) adoptCode(v);
-  };
-  document.getElementById('codeGoBtn').addEventListener('click', goCode);
-  document.getElementById('codeInput').addEventListener('keydown', e => { if(e.key === 'Enter') goCode(); });
-  syncLine();
   setCta(null);
 }
 
@@ -1285,13 +1289,13 @@ function renderHowTo(){
     '<a class="video-row" href="'+e.video+'" target="_blank" rel="noopener noreferrer" style="animation-delay:'+(i*55)+'ms">'
     + '<p class="row-num">'+String(i+1).padStart(2,'0')+'</p>'
     + '<div class="video-row-art">'+svgWrap(art(e.pose,true))+'</div>'
-    + '<div><p class="video-row-name">'+e.name+'</p><p class="video-row-sub">Tutorial on YouTube ↗</p></div>'
+    + '<div><p class="video-row-name">'+e.name+'</p><p class="video-row-sub">Tutoriel sur YouTube ↗</p></div>'
     + '<div class="video-row-play">▶</div></a>').join('');
   document.getElementById('main').innerHTML =
-    '<div class="sess-top"><button class="exit-link" id="howtoBackBtn">← Overview</button>'
+    '<div class="sess-top"><button class="exit-link" id="howtoBackBtn">← Aperçu</button>'
     + '<p class="sess-label">'+PROG.name+'</p></div>'
-    + '<p class="section-label" style="margin-top:20px">Video guide</p>' + rows + '<hr class="hr">'
-    + '<p class="footnote">One tutorial per movement — links open on YouTube. Form matters more than load on all six.</p>';
+    + '<p class="section-label" style="margin-top:20px">Guide vidéo</p>' + rows + '<hr class="hr">'
+    + '<p class="footnote">Un tutoriel par mouvement — les liens ouvrent YouTube. La forme compte plus que la charge, sur les six.</p>';
   document.getElementById('howtoBackBtn').addEventListener('click', ()=>{ state.view='overview'; render('back'); });
   setCta(null);
 }
@@ -1307,10 +1311,16 @@ function render(trans){
 }
 
 /* ---------- BOOT ---------- */
-document.getElementById('dateStamp').textContent = new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+document.getElementById('dateStamp').textContent = new Date().toLocaleDateString('fr-CA',{weekday:'long',month:'short',day:'numeric'});
 paintHeader();
-applySaved(restoreSession(K));
-render();
+document.getElementById('main').innerHTML = '<p class="section-label">Chargement de ta progression…</p>';
+hydrate().then(()=>{
+  applySaved(restoreSession(K));
+  render();
+}).catch(()=>{
+  remote.error = 'La progression ne s’est pas chargée. Réessaie dans un moment.';
+  render();
+});
 window.addEventListener('pagehide', persist);
 window.addEventListener('beforeunload', persist);
 document.addEventListener('pointerdown', primeAudio, {once:true});
@@ -1321,9 +1331,9 @@ function showUpdateToast(worker){
   const el = document.createElement('div');
   el.className = 'update-toast'; el.id = 'updateToast';
   el.innerHTML = '<div class="update-toast-inner">'
-    + '<p>A new version of Kettlebell is ready.</p>'
-    + '<button class="later" id="updateLater">Later</button>'
-    + '<button class="go" id="updateNow">Reload</button></div>';
+    + '<p>Une nouvelle version de Kettlebell est prête.</p>'
+    + '<button class="later" id="updateLater">Plus tard</button>'
+    + '<button class="go" id="updateNow">Recharger</button></div>';
   document.body.appendChild(el);
   document.getElementById('updateLater').addEventListener('click', ()=> el.remove());
   document.getElementById('updateNow').addEventListener('click', ()=>{
@@ -1353,7 +1363,5 @@ if('serviceWorker' in navigator){
   });
 }
 </script>
-<script src="firebase-config.js"></script>
-<script type="module" src="sync.js"></script>
 </body>
 </html>
