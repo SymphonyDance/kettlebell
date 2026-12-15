@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { IdentityError, requireIdentity } from "./cursor/identity.js";
 import { migrate, pool } from "./db.js";
+import { deleteDraft, putDraft } from "./store.js";
 import { CONTENT_SECURITY_POLICY, writeGuard } from "./guards.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -11,8 +12,10 @@ const PORT = Number(process.env.PORT) || 4173;
 const PROGRAMS = new Set(["kettlebell", "gym"]);
 const EFFORTS = new Set(["easy", "right", "hard"]);
 const PUBLIC = new Map([
-  ["/", "index.html"],
+    ["/", "index.html"],
   ["/index.html", "index.html"],
+  ["/app.css", "app.css"],
+  ["/app.js", "app.js"],
   ["/sw.js", "sw.js"],
   ["/manifest.webmanifest", "manifest.webmanifest"],
   ["/icon-180.png", "icon-180.png"],
@@ -22,6 +25,7 @@ const PUBLIC = new Map([
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".webmanifest": "application/manifest+json; charset=utf-8",
   ".png": "image/png",
@@ -62,7 +66,12 @@ function readBody(req) {
     req.on("end", () => {
       if (!chunks.length) return resolve({});
       try {
-        resolve(JSON.parse(Buffer.concat(chunks).toString("utf8")));
+        const value = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+        if (typeof value !== "object" || value === null || Array.isArray(value)) {
+          reject(Object.assign(new Error("body"), { status: 400 }));
+          return;
+        }
+        resolve(value);
       } catch {
         reject(Object.assign(new Error("json"), { status: 400 }));
       }
@@ -93,9 +102,8 @@ function prevDay(iso) {
 }
 
 function asInt(value, min, max) {
-  const n = Number(value);
-  if (!Number.isInteger(n) || n < min || n > max) return null;
-  return n;
+  if (typeof value !== "number" || !Number.isInteger(value) || value < min || value > max) return null;
+  return value;
 }
 
 function asKg(value) {
@@ -126,6 +134,42 @@ function parseEffort(value) {
     else return null;
   }
   return out;
+}
+
+const REST_KINDS = new Set(["", "side", "set", "lift", "within", "round", "pair"]);
+const STATUSES = new Set(["pending", "done", "skipped"]);
+
+function parseDraft(payload) {
+  if (typeof payload !== "object" || payload === null || Array.isArray(payload)) return null;
+  const allowed = new Set(["ex", "logged", "status", "effort", "accum", "restEndsAt", "restTotal", "restNext", "restKind", "savedAt"]);
+  if (Object.keys(payload).some((key) => !allowed.has(key))) return null;
+  const ex = asInt(payload.ex, 0, 5);
+  const logged = parseLogged(payload.logged);
+  const effort = parseEffort(payload.effort);
+  const accum = asInt(payload.accum, 0, 8 * 3600);
+  const restTotal = asInt(payload.restTotal, 0, 3600);
+  const savedAt = asInt(payload.savedAt, 0, 10_000_000_000_000);
+  if (ex === null || !logged || !effort || accum === null || restTotal === null || savedAt === null) return null;
+  if (!Array.isArray(payload.status) || payload.status.length !== 6 || payload.status.some((item) => typeof item !== "string" || !STATUSES.has(item))) return null;
+  if (typeof payload.restNext !== "string" || payload.restNext.length > 80) return null;
+  if (typeof payload.restKind !== "string" || !REST_KINDS.has(payload.restKind)) return null;
+  let restEndsAt = payload.restEndsAt;
+  if (restEndsAt !== null) {
+    restEndsAt = asInt(restEndsAt, 0, 10_000_000_000_000);
+    if (restEndsAt === null) return null;
+  }
+  return {
+    ex,
+    logged,
+    status: payload.status.slice(),
+    effort,
+    accum,
+    restEndsAt,
+    restTotal,
+    restNext: payload.restNext,
+    restKind: payload.restKind,
+    savedAt,
+  };
 }
 
 function parseLogged(value) {
@@ -300,6 +344,10 @@ async function handleApi(req, res, url) {
     }
     throw err;
   }
+  if (identity.kind !== "person") {
+    sendJson(res, 403, { error: "person_required" });
+    return;
+  }
   const { sub, stage } = scopeOf(identity);
   const pathName = url.pathname;
 
@@ -349,20 +397,11 @@ async function handleApi(req, res, url) {
     const body = await readBody(req);
     if (!PROGRAMS.has(body.program)) return sendJson(res, 400, { error: "program" });
     if (body.payload === null) {
-      await pool.query(
-        `DELETE FROM session_drafts WHERE user_sub = $1 AND stage = $2 AND program = $3`,
-        [sub, stage, body.program],
-      );
-    } else if (body.payload && typeof body.payload === "object" && !Array.isArray(body.payload)) {
-      await pool.query(
-        `INSERT INTO session_drafts (user_sub, stage, program, payload, updated_at)
-         VALUES ($1, $2, $3, $4::jsonb, now())
-         ON CONFLICT (user_sub, stage, program)
-         DO UPDATE SET payload = EXCLUDED.payload, updated_at = now()`,
-        [sub, stage, body.program, JSON.stringify(body.payload)],
-      );
+      await deleteDraft(sub, stage, body.program);
     } else {
-      return sendJson(res, 400, { error: "payload" });
+      const draft = parseDraft(body.payload);
+      if (!draft) return sendJson(res, 400, { error: "payload" });
+      await putDraft(sub, stage, body.program, draft);
     }
     sendJson(res, 200, { ok: true });
     return;
@@ -423,10 +462,7 @@ async function handleApi(req, res, url) {
           JSON.stringify(weights), JSON.stringify(effort), JSON.stringify(logged),
         ],
       );
-      await client.query(
-        `DELETE FROM session_drafts WHERE user_sub = $1 AND stage = $2 AND program = $3`,
-        [sub, stage, body.program],
-      );
+      await deleteDraft(sub, stage, body.program, client);
       await client.query("COMMIT");
     } catch (err) {
       await client.query("ROLLBACK");

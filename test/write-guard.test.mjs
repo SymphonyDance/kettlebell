@@ -9,6 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 test("POST, PUT et DELETE exigent JSON et same-origin", () => {
   assert.equal(writeGuard({ method: "GET", headers: {} }), null);
+  assert.equal(writeGuard({ method: "PATCH", headers: {} }), 415);
   assert.equal(writeGuard({ method: "POST", headers: {} }), 415);
   assert.equal(writeGuard({ method: "PUT", headers: { "content-type": "text/plain" } }), 415);
   assert.equal(writeGuard({ method: "DELETE", headers: { "content-type": "application/json" } }), null);
@@ -33,8 +34,15 @@ test("POST, PUT et DELETE exigent JSON et same-origin", () => {
     }),
     null,
   );
-  assert.equal(
+    assert.equal(
     writeGuard({ method: "DELETE", headers: { "content-type": "application/json", "sec-fetch-site": "none" } }),
+    403,
+  );
+  assert.equal(
+    writeGuard({
+      method: "PATCH",
+      headers: { "content-type": "application/json", "sec-fetch-site": "cross-site" },
+    }),
     403,
   );
 });
@@ -95,6 +103,27 @@ test("le serveur refuse les écritures mal formées", async () => {
       body: JSON.stringify({ notice: "nope" }),
     });
     assert.equal(ok.status, 400);
+    const empty = await fetch(base + "/api/draft", {
+      method: "PUT",
+      headers: { "content-type": "application/json", "sec-fetch-site": "same-origin" },
+      body: "null",
+    });
+    assert.equal(empty.status, 400);
+    const badDraft = await fetch(base + "/api/draft", {
+      method: "PUT",
+      headers: { "content-type": "application/json", "sec-fetch-site": "same-origin" },
+      body: JSON.stringify({
+        program: "kettlebell",
+        payload: { restNext: 12, logged: ["x", "y", "z", "a", "b", "c"] },
+      }),
+    });
+    assert.equal(badDraft.status, 400);
+    const patched = await fetch(base + "/api/draft", {
+      method: "PATCH",
+      headers: { "sec-fetch-site": "same-origin" },
+      body: "{}",
+    });
+    assert.equal(patched.status, 415);
     const page = await fetch(base + "/");
     const csp = page.headers.get("content-security-policy") || "";
     assert.match(csp, /default-src 'self'/);

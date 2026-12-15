@@ -36,19 +36,19 @@ test("refuse de démarrer sans CURSOR_APP_ID ni KETTLEBELL_DEV=1", async () => {
   assert.doesNotMatch(out, /Kettlebell http/);
 });
 
-test("le visiteur simulé exige KETTLEBELL_DEV=1", async () => {
+test("le helper de plateforme simule seulement hors déploiement", async () => {
   const code = `
     const { getIdentity } = await import(${JSON.stringify(pathToFileURL(path.join(root, "cursor/identity.js")).href)});
     delete process.env.KETTLEBELL_DEV;
     delete process.env.CURSOR_APP_ID;
     delete process.env.VERCEL;
-    const blocked = await getIdentity({ headers: {} });
-    if (blocked.verified) throw new Error("simulé sans variable");
-    process.env.KETTLEBELL_DEV = "1";
-    const viewer = await getIdentity({ headers: {} });
-    if (!viewer.verified || !viewer.simulated || viewer.name !== "David") {
-      throw new Error("visiteur simulé inattendu");
+    const local = await getIdentity({ headers: {} });
+    if (!local.verified || !local.simulated || local.kind !== "person") {
+      throw new Error("le helper de plateforme doit simuler hors déploiement");
     }
+    process.env.CURSOR_APP_ID = "app_test";
+    const deployed = await getIdentity({ headers: {} });
+    if (deployed.verified) throw new Error("déployé sans jeton");
   `;
   const env = { ...process.env };
   delete env.KETTLEBELL_DEV;

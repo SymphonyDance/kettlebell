@@ -2,9 +2,9 @@
 // la publication le garde à jour.
 // Dit à une app privée qui est la personne connectée.
 // requireIdentity(request) dans une route. getIdentity(request) si le visiteur est optionnel.
-// Le visiteur simulé de ./identity.dev.js n'est lu que si KETTLEBELL_DEV=1,
-// et jamais si CURSOR_APP_ID ou VERCEL est défini. Une app déployée ne prend
-// jamais ce chemin.
+// En local, sans CURSOR_APP_ID ni VERCEL, une requête sans en-tête lit le visiteur
+// simulé de ./identity.dev.js. Une app déployée ne prend jamais ce chemin.
+// Le refus de démarrer sans CURSOR_APP_ID, sauf KETTLEBELL_DEV=1, est dans db.js.
 
 import { DEV_VIEWER } from "./identity.dev.js";
 
@@ -86,8 +86,6 @@ function trimmed(value) {
 
 function devViewer() {
   if (typeof process === "undefined") return { verified: false, reason: "missing_header" };
-  // Le visiteur simulé n'existe que si le processus a été lancé exprès pour le développement.
-  if (trimmed(process.env.KETTLEBELL_DEV) !== "1") return { verified: false, reason: "missing_header" };
   if (trimmed(process.env.CURSOR_APP_ID) !== "" || trimmed(process.env.VERCEL) !== "") {
     return { verified: false, reason: "missing_header" };
   }
