@@ -1,5 +1,5 @@
-const CACHE = 'foundry-v8';
-const CORE = ['./', 'index.html', 'sync.js', 'firebase-config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
+const CACHE = 'foundry-v9';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
@@ -23,7 +23,7 @@ self.addEventListener('fetch', e => {
 
   // Never cache Firestore/Auth traffic — it has its own offline layer.
   const url = new URL(req.url);
-  if (/firestore\.googleapis|identitytoolkit|googleapis\.com\/google\.firestore/.test(url.host + url.pathname)) return;
+  if (url.origin === location.origin && url.pathname.startsWith('/api/')) return;
 
   // App shell: network first so a deployed update lands, cache as offline fallback.
   if (req.mode === 'navigate') {
