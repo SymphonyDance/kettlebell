@@ -22,7 +22,6 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.pathname.startsWith('/api/')) return;
-  if (/firestore\.googleapis|identitytoolkit|googleapis\.com\/google\.firestore/.test(url.host + url.pathname)) return;
 
   // App shell: network first so a deployed update lands, cache as offline fallback.
   if (req.mode === 'navigate') {

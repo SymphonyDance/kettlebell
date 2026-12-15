@@ -211,7 +211,7 @@ function flushFills(){
 
 
 /* ---------- STORAGE ---------- */
-const K_A2HS = 'foundry.a2hs.dismissed';
+const K_A2HS = 'kb.a2hs';
 
 let remote = { user:{ name:'' }, streak:0, programs:{}, backupWarning:false };
 let saveState = 'wait';
